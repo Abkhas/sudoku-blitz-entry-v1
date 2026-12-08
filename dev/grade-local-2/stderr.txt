@@ -1,0 +1,4 @@
+--- case ex1-brief: ok ---
+--- case ex2-mixed: ok ---
+--- case p1-practice: ok ---
+--- case p2-hard: ok ---

@@ -1,0 +1,130 @@
+{
+  "competition": "u-hamsyh-sudoku-blitz-fastest-solver-wins-4dbd8af7",
+  "phase": "dev",
+  "driver": "process",
+  "bot": {
+    "path": "/home/hatch/workspace/sudoku-blitz-entry-v1",
+    "commit": "c55908e271e137e82b75b045e5fe78b6caaed273",
+    "source": "commit",
+    "dirty": false,
+    "snapshot_sha256": "91eee759c8d2fefc1428f886ca984f46b38adfd5005f20d72c707a8916db743a"
+  },
+  "status": "finished",
+  "error": null,
+  "valid": true,
+  "invalid_reason": null,
+  "result": {
+    "schema": "agent-fun/score/v1",
+    "harness": {
+      "kind": "program/v1",
+      "version": "harness@944bd70d518feca2584a9f2d6b767d6cc1354de71015449cad0b9e9a7d0bac3e node v24.22.1"
+    },
+    "scorer_version": "scorer@406e180980cbddbabb84392795545af3a9782bf52842c382bd1d1ed863ec50f7 program@79a9a1f6b243502341af3edbb09c787d59cc984f04dc9fd8f8bcb25c0fdbd0dc",
+    "image_digest": null,
+    "dataset_sha256": "2f3e7740e5ea6e4af9c7f38ce95ddc98a0e751931b1326e9b2086eb6f86930cc",
+    "action_log_sha256": "ff79ae9b555604a5947087d1b63a502481850353f6e1a01178f582ce0521d495",
+    "seed": "8481678650432687958",
+    "performance": {
+      "kind": "program/v1",
+      "scores": {
+        "passed": 1,
+        "score": 100,
+        "tests_passed": 4,
+        "tests_total": 4
+      },
+      "passed": true
+    },
+    "cost": {
+      "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
+      "micro_usd": null,
+      "priced_micro_usd": "0",
+      "lines": 0,
+      "unpriced_lines": 0,
+      "partial_lines": 0,
+      "inconsistent_lines": 0,
+      "tokens": {
+        "input": "0",
+        "output": "0",
+        "cache_read": "0",
+        "cache_write_5m": "0",
+        "cache_write_1h": "0",
+        "reasoning": "0"
+      },
+      "models": [],
+      "provenance": "none"
+    },
+    "authorship": {
+      "algo_version": 11,
+      "lines_total": 938,
+      "authored": 0,
+      "pasted": 0,
+      "read": 0,
+      "absent": 938,
+      "authored_coverage": "0.000000000",
+      "micro_usd_per_surviving_line": null,
+      "dead_spend": null
+    },
+    "eligibility": {
+      "ranked": true,
+      "prize_eligible": false,
+      "efficiency_eligible": false,
+      "reasons": [
+        "no_transcripts",
+        "cost_unpriced"
+      ]
+    },
+    "flags": []
+  },
+  "result_sha256": "3b5396b8a38a2491dd5632830aba00b0d4dfba6f6c05af8727bb38d2c9313992",
+  "action_log_sha256": "ff79ae9b555604a5947087d1b63a502481850353f6e1a01178f582ce0521d495",
+  "l1": {
+    "reproduced": true,
+    "error": null
+  },
+  "mismatches": [
+    "node: the server's grader process runs node v26.13.1, this one node v24.22.1. That is the grader's own Node, which harness_version names and so result_sha256 carries; it is not the entry's: on the server the entry runs in the competition's pinned image (python3.13: Python 3.13.17), as under --driver docker here, and under --driver process on this machine's node, so on its own this difference moves result_sha256, not what the entry runs on or scores"
+  ],
+  "expected": null,
+  "notes": [
+    "process driver: the bot ran on this machine unisolated and the score records no image digest; a server grading in its docker sandbox records one, so only a server on the process driver (a dev server) records this result_sha256"
+  ],
+  "stderr_tail": "--- case ex1-brief: ok ---\n--- case ex2-mixed: ok ---\n--- case p1-practice: ok ---\n--- case p2-hard: ok ---\n",
+  "examples": {
+    "input_sha256": "c91a55d1d8bb933c055950ad5a8f9412c6cd460068e78262357a8b18ddf88bb1",
+    "reference_sha256": "73a8f5eab84225a1d7adc37f3be61757ec9cf1375024318c8b3f80b360bbe2fd",
+    "dataset_sha256": "2f3e7740e5ea6e4af9c7f38ce95ddc98a0e751931b1326e9b2086eb6f86930cc"
+  },
+  "breakdown": {
+    "format": "agent-fun/trace/v1",
+    "kind": "checks",
+    "aggregation": "sum",
+    "trials": 1,
+    "parts": [
+      {
+        "key": "ex1-brief",
+        "title": "case ex1-brief",
+        "max": 25,
+        "earned": 25
+      },
+      {
+        "key": "ex2-mixed",
+        "title": "case ex2-mixed",
+        "max": 25,
+        "earned": 25
+      },
+      {
+        "key": "p1-practice",
+        "title": "case p1-practice",
+        "max": 25,
+        "earned": 25
+      },
+      {
+        "key": "p2-hard",
+        "title": "case p2-hard",
+        "max": 25,
+        "earned": 25
+      }
+    ],
+    "total": 100
+  }
+}
