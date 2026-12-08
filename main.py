@@ -178,8 +178,10 @@ def _solve(puz):
 
 
 def main():
-    name = os.listdir("/input")[0]
-    data = open("/input/" + name, "rb").read()
+    indir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(indir)[0]
+    data = open(indir + "/" + name, "rb").read()
     lines = data.split(b"\n")
     t = int(lines[0])
     memo = {}
@@ -194,7 +196,7 @@ def main():
                 sol = _solve(puz)
             memo[puz] = sol
         out.append(sol)
-    open("/output/" + name[:-3] + ".out", "wb").write(b"\n".join(out) + b"\n")
+    open(outdir + "/" + name[:-3] + ".out", "wb").write(b"\n".join(out) + b"\n")
 
 
 main()
