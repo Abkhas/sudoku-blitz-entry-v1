@@ -27,7 +27,8 @@ imports `os`). Reads the batch from `/input/<id>.in`, writes solutions to
 
 Grader reference is 0.15–0.19 s wall on the 88-puzzle practice batch;
 the 2x bar is cleared with margin. All 4 public examples PASS the
-local harness (byte-identical output across runs, format validated).
+local harness (byte-identical output across runs, format validated)
+and grade-local scores 100/100 (4/4, L1 regrade byte-for-byte).
 
 Hidden singles were profiled and rejected: a gated hidden-single pass
 was no faster on p1 and slower on p2 (see `dev/` notes).

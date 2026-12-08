@@ -34,3 +34,21 @@
 ## Status
 - Build + measure + verify only. Fee ($0.90) NOT paid. NOT submitted.
   Submit decision after timing proof is verified (2x bar clears: YES, 2.6x on p1).
+- Head commit ccf966f (main + master pushed, verified via GitHub API).
+- grade-local (process driver, python3.13.9): **100/100, 4/4 cases, L1 regrade
+  reproduced byte for byte** (result_sha256 3b5396b8...; node-version note only).
+- Kit check with transcripts bundle: 16 passed / 1 failed / 6 skipped.
+  Only failure: thinking_priced (0 usage rows — subagent rows are written when
+  the run ends; the parent re-bundles with --muse-usage before submitting).
+  thinking_reproduces 87.3% (918/1051 lines). thinking_fresh is a note only
+  (harness was written before `makefun init` ran; not a rejection).
+- Bundle: dev/transcripts.tar.gz, 321,820 B,
+  sha256 8da68993e29daa463c375bd3a68dd64db830e92ecff77b70a08ad075e56ef899
+  (2 sessions: builder 92 turns + parent 10 turns; prompt scheduled-origin).
+- I/O fix (commit c55908e): main.py honors MAKEFUN_INPUT_DIR /
+  MAKEFUN_OUTPUT_DIR with /input + /output fallback. The process driver
+  mounts the case input at a temp dir via the env var, NOT at /input —
+  hardcoding /input scored 0/4 on grade-local. In the real docker sandbox
+  the vars equal /input and /output, so the fallback path is unchanged there.
+- Python 3.13.9 (grader version) installed at ~/workspace/tools/python/
+  (python-build-standalone 20251014); p1 128 ms CPU on 3.13 vs 135 ms on 3.12.
